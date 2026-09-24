@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Path",
+      "type": "string"
+    },
+    "expected_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Expected Sha256",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    },
+    "upstream_owner": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Upstream Owner",
+      "type": "string"
+    },
+    "source_uri": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "upstream_revision": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Upstream Revision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "expected_sha256",
+    "title",
+    "upstream_owner",
+    "source_uri",
+    "upstream_revision"
+  ],
+  "title": "KnowledgeImport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

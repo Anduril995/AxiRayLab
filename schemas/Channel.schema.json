@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "surface_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Surface Id",
+          "type": "string"
+        },
+        "reverse_media": {
+          "default": false,
+          "title": "Reverse Media",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "surface_id"
+      ],
+      "title": "Interaction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "wavelength_m": {
+      "exclusiveMinimum": 0,
+      "title": "Wavelength M",
+      "type": "number"
+    },
+    "source_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "detector_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Detector Id",
+      "type": "string"
+    },
+    "ordered_interactions": {
+      "items": {
+        "$ref": "#/$defs/Interaction"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Ordered Interactions",
+      "type": "array"
+    },
+    "polarization": {
+      "const": "SCALAR_APPROVED",
+      "default": "SCALAR_APPROVED",
+      "title": "Polarization",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "wavelength_m",
+    "source_id",
+    "detector_id",
+    "ordered_interactions"
+  ],
+  "title": "Channel",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

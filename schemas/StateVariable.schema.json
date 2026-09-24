@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "component": {
+      "enum": [
+        "local_tx",
+        "local_ty",
+        "local_tz",
+        "local_rx",
+        "local_ry",
+        "local_rz"
+      ],
+      "title": "Component",
+      "type": "string"
+    },
+    "unit": {
+      "enum": [
+        "m",
+        "rad"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "TARGET",
+        "NUISANCE"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "scale": {
+      "exclusiveMinimum": 0,
+      "title": "Scale",
+      "type": "number"
+    },
+    "lower": {
+      "title": "Lower",
+      "type": "number"
+    },
+    "upper": {
+      "title": "Upper",
+      "type": "number"
+    },
+    "maximum_std": {
+      "exclusiveMinimum": 0,
+      "title": "Maximum Std",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "frame_id",
+    "component",
+    "unit",
+    "role",
+    "scale",
+    "lower",
+    "upper",
+    "maximum_std"
+  ],
+  "title": "StateVariable",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

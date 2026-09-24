@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "backend": {
+      "enum": [
+        "CUDA",
+        "VULKAN",
+        "CPU"
+      ],
+      "title": "Backend",
+      "type": "string"
+    },
+    "qualified": {
+      "default": false,
+      "title": "Qualified",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "path",
+    "sha256",
+    "backend"
+  ],
+  "title": "Binary",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

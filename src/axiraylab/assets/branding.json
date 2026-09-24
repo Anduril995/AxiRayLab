@@ -1,0 +1,22 @@
+{
+  "source": "AxiRay Lab LOGO.png",
+  "source_sha256": "aaa495facac23899f1f7809a2b178a81044ee4a8be001cb2401d36041d11b7eb",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "alpha": true,
+  "ico_sizes": [
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64,
+    128,
+    256
+  ],
+  "processing": "原图逐字节复制；ICO仅等比缩放封装，不裁剪、不重绘",
+  "authorization": "用户指定作为本软件LOGO；未据此认定其他用途或第三方权利"
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": "2.0",
+  "id": "SYS-REFERENCE-FOLD",
+  "origin": "REFERENCE_EXAMPLE",
+  "qualification": "UNQUALIFIED_REFERENCE",
+  "frames": [
+    {
+      "schema_version": "1.0",
+      "id": "BASE",
+      "parent_id": "WORLD",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "calibration_ref": null,
+      "covariance_ref": null
+    },
+    {
+      "schema_version": "1.0",
+      "id": "SOURCE_FRAME",
+      "parent_id": "BASE",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "calibration_ref": null,
+      "covariance_ref": null
+    },
+    {
+      "schema_version": "1.0",
+      "id": "AP1_FRAME",
+      "parent_id": "BASE",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "quaternion_wxyz": [
+        0.9238795325112867,
+        0.0,
+        -0.3826834323650898,
+        0.0
+      ],
+      "pivot_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "calibration_ref": null,
+      "covariance_ref": null
+    },
+    {
+      "schema_version": "1.0",
+      "id": "AP2_FRAME",
+      "parent_id": "BASE",
+      "translation_m": [
+        0.05,
+        0.0,
+        0.05
+      ],
+      "quaternion_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "pivot_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "calibration_ref": null,
+      "covariance_ref": null
+    },
+    {
+      "schema_version": "1.0",
+      "id": "DET_FRAME",
+      "parent_id": "BASE",
+      "translation_m": [
+        0.2,
+        0.0,
+        0.05
+      ],
+      "quaternion_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "pivot_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "calibration_ref": null,
+      "covariance_ref": null
+    }
+  ],
+  "surfaces": [
+    {
+      "schema_version": "1.0",
+      "id": "AP1",
+      "frame_id": "AP1_FRAME",
+      "geometry": "PLANE",
+      "curvature_per_m": 0.0,
+      "conic": 0.0,
+      "even_coefficients": [],
+      "grid": null,
+      "interaction": "REFLECT",
+      "aperture_radius_m": 0.01,
+      "medium_before": "VACUUM",
+      "medium_after": "VACUUM",
+      "power_transmission": 1.0,
+      "error_map_ref": null
+    },
+    {
+      "schema_version": "1.0",
+      "id": "AP2",
+      "frame_id": "AP2_FRAME",
+      "geometry": "PLANE",
+      "curvature_per_m": 0.0,
+      "conic": 0.0,
+      "even_coefficients": [],
+      "grid": null,
+      "interaction": "PASS",
+      "aperture_radius_m": 0.006,
+      "medium_before": "VACUUM",
+      "medium_after": "VACUUM",
+      "power_transmission": 1.0,
+      "error_map_ref": null
+    },
+    {
+      "schema_version": "1.0",
+      "id": "DET",
+      "frame_id": "DET_FRAME",
+      "geometry": "PLANE",
+      "curvature_per_m": 0.0,
+      "conic": 0.0,
+      "even_coefficients": [],
+      "grid": null,
+      "interaction": "DETECT",
+      "aperture_radius_m": 0.006,
+      "medium_before": "VACUUM",
+      "medium_after": "VACUUM",
+      "power_transmission": 1.0,
+      "error_map_ref": null
+    }
+  ],
+  "elements": [
+    {
+      "schema_version": "1.0",
+      "id": "E_AP1",
+      "surface_ids": [
+        "AP1"
+      ],
+      "mount_id": "BASE",
+      "state": "UNKNOWN",
+      "coating": "UNQUALIFIED",
+      "allowed_action_families": [
+        "REFERENCE_POSE",
+        "REFERENCE_PRESCRIPTION"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "E_AP2",
+      "surface_ids": [
+        "AP2"
+      ],
+      "mount_id": "BASE",
+      "state": "UNKNOWN",
+      "coating": "UNQUALIFIED",
+      "allowed_action_families": [
+        "REFERENCE_POSE",
+        "REFERENCE_PRESCRIPTION"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "E_DET",
+      "surface_ids": [
+        "DET"
+      ],
+      "mount_id": "BASE",
+      "state": "UNKNOWN",
+      "coating": "UNQUALIFIED",
+      "allowed_action_families": [
+        "REFERENCE_POSE",
+        "REFERENCE_PRESCRIPTION"
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "schema_version": "1.0",
+      "id": "ASSEMBLY",
+      "frame_id": "BASE",
+      "element_ids": [
+        "E_AP1",
+        "E_AP2",
+        "E_DET"
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "schema_version": "1.0",
+      "id": "CH1550",
+      "wavelength_m": 1.55e-6,
+      "source_id": "SOURCE",
+      "detector_id": "DETECTOR",
+      "ordered_interactions": [
+        {
+          "schema_version": "1.0",
+          "surface_id": "AP1",
+          "reverse_media": false
+        },
+        {
+          "schema_version": "1.0",
+          "surface_id": "AP2",
+          "reverse_media": false
+        },
+        {
+          "schema_version": "1.0",
+          "surface_id": "DET",
+          "reverse_media": false
+        }
+      ],
+      "polarization": "SCALAR_APPROVED"
+    }
+  ],
+  "sources": [
+    {
+      "schema_version": "1.0",
+      "id": "SOURCE",
+      "frame_id": "SOURCE_FRAME",
+      "type": "COLLIMATED_GAUSSIAN",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "waist_radius_m": 0.001,
+      "half_width_m": 0.004,
+      "power_w": 1.0,
+      "medium_id": "VACUUM"
+    }
+  ],
+  "detectors": [
+    {
+      "schema_version": "1.0",
+      "id": "DETECTOR",
+      "surface_id": "DET"
+    }
+  ],
+  "materials": [
+    {
+      "schema_version": "1.0",
+      "id": "VACUUM",
+      "refractive_index": 1.0,
+      "wavelength_range_m": [
+        4e-7,
+        2e-6
+      ],
+      "model": "CONSTANT_IN_BAND"
+    }
+  ]
+}

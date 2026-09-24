@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "value_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Si"
+        },
+        "unit_si": {
+          "enum": [
+            "m",
+            "rad"
+          ],
+          "title": "Unit Si",
+          "type": "string"
+        },
+        "origin": {
+          "default": "REFERENCE_EXAMPLE",
+          "enum": [
+            "MEASURED",
+            "SIMULATED",
+            "PREDICTED_PROCESS",
+            "REFERENCE_EXAMPLE"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "assessment": {
+          "default": "INCONCLUSIVE",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNMEASURED",
+            "INCONCLUSIVE",
+            "OUT_OF_DOMAIN"
+          ],
+          "title": "Assessment",
+          "type": "string"
+        },
+        "limit_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit Si"
+        },
+        "reference_frame_id": {
+          "default": "WORLD",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Reference Frame Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "snapshot_id",
+        "value_si",
+        "unit_si"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "points_m": {
+      "items": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Points M",
+      "type": "array"
+    },
+    "outgoing_direction": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Outgoing Direction",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "diagnostics": {
+      "default": [
+        "理想单镜参考；未覆盖孔径、波前、偏振和实物工艺误差"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "engine_version",
+    "points_m",
+    "outgoing_direction",
+    "metrics"
+  ],
+  "title": "TraceResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

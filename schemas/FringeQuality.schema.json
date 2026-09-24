@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sideband_energy_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Sideband Energy Fraction",
+      "type": "number"
+    },
+    "min_modulation": {
+      "minimum": 0,
+      "title": "Min Modulation",
+      "type": "number"
+    },
+    "high_frequency_rms": {
+      "minimum": 0,
+      "title": "High Frequency Rms",
+      "type": "number"
+    },
+    "valid_pixels": {
+      "exclusiveMinimum": 0,
+      "title": "Valid Pixels",
+      "type": "integer"
+    },
+    "unwrap_order_difference_rad": {
+      "minimum": 0,
+      "title": "Unwrap Order Difference Rad",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sideband_energy_fraction",
+    "min_modulation",
+    "high_frequency_rms",
+    "valid_pixels",
+    "unwrap_order_difference_rad"
+  ],
+  "title": "FringeQuality",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

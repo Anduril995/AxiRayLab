@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "channel_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "metric": {
+      "enum": [
+        "centroid_x_m",
+        "centroid_y_m",
+        "angle_x_rad",
+        "angle_y_rad"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "instrument_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Instrument Id",
+      "type": "string"
+    },
+    "expected_std_si": {
+      "exclusiveMinimum": 0,
+      "title": "Expected Std Si",
+      "type": "number"
+    },
+    "duration_s": {
+      "exclusiveMinimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "independent_noise": {
+      "const": true,
+      "default": true,
+      "title": "Independent Noise",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "channel_id",
+    "frame_id",
+    "metric",
+    "instrument_id",
+    "expected_std_si",
+    "duration_s"
+  ],
+  "title": "MeasurementCandidate",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

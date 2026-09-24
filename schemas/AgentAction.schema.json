@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "AskUser": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "ask_user",
+          "title": "Kind",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "missing_fields": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "question"
+      ],
+      "title": "AskUser",
+      "type": "object"
+    },
+    "CallTool": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "call_tool",
+          "title": "Kind",
+          "type": "string"
+        },
+        "tool_name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        },
+        "user_visible_summary": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "User Visible Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "tool_name",
+        "arguments"
+      ],
+      "title": "CallTool",
+      "type": "object"
+    },
+    "Finish": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "finish",
+          "title": "Kind",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "result_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Result Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "summary"
+      ],
+      "title": "Finish",
+      "type": "object"
+    },
+    "ProposePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "propose_plan",
+          "title": "Kind",
+          "type": "string"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "goal",
+        "steps",
+        "snapshot_id"
+      ],
+      "title": "ProposePlan",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "ask_user": "#/$defs/AskUser",
+      "call_tool": "#/$defs/CallTool",
+      "finish": "#/$defs/Finish",
+      "propose_plan": "#/$defs/ProposePlan"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CallTool"
+    },
+    {
+      "$ref": "#/$defs/AskUser"
+    },
+    {
+      "$ref": "#/$defs/ProposePlan"
+    },
+    {
+      "$ref": "#/$defs/Finish"
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

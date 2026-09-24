@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "entity_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "customer_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "part_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Part Id",
+      "type": "string"
+    },
+    "batch_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "topology_family": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Topology Family",
+      "type": "string"
+    },
+    "time_block": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Time Block",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "TRAIN",
+        "DEVELOPMENT",
+        "CALIBRATION",
+        "TEST"
+      ],
+      "title": "Split",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entity_id",
+    "customer_id",
+    "part_id",
+    "batch_id",
+    "topology_family",
+    "time_block",
+    "split"
+  ],
+  "title": "DatasetEntity",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

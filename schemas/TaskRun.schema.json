@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "business_mode": {
+      "default": "Compensate",
+      "enum": [
+        "Design",
+        "Compensate"
+      ],
+      "title": "Business Mode",
+      "type": "string"
+    },
+    "permission_mode": {
+      "default": "Plan",
+      "enum": [
+        "Ask",
+        "Plan",
+        "Execute"
+      ],
+      "title": "Permission Mode",
+      "type": "string"
+    },
+    "state": {
+      "default": "CREATED",
+      "enum": [
+        "CREATED",
+        "PLAN_REVIEW",
+        "READY",
+        "RUNNING",
+        "NEEDS_MEASUREMENT",
+        "PROPOSAL_REVIEW",
+        "PAUSED_USER",
+        "PAUSED_BUDGET",
+        "FAILED",
+        "CANCELLED",
+        "COMPLETED"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "provider": {
+      "default": "QWEN_LOCAL",
+      "enum": [
+        "REPLAY_TEST",
+        "QWEN_LOCAL"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "tool_budget": {
+      "default": 8,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Tool Budget",
+      "type": "integer"
+    },
+    "model_budget": {
+      "default": 8,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Model Budget",
+      "type": "integer"
+    },
+    "timeout_s": {
+      "default": 120,
+      "maximum": 600,
+      "minimum": 1,
+      "title": "Timeout S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "TaskRun",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "TifRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "surface_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Surface Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "absolute_reference_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Absolute Reference Id",
+          "type": "string"
+        },
+        "surface_state": {
+          "const": "UNCOATED_LOOSE",
+          "title": "Surface State",
+          "type": "string"
+        },
+        "height_error_m": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Height Error M",
+          "type": "array"
+        },
+        "valid": {
+          "items": {
+            "type": "boolean"
+          },
+          "title": "Valid",
+          "type": "array"
+        },
+        "response_m_per_s": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Response M Per S",
+          "type": "array"
+        },
+        "maximum_dwell_s": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Maximum Dwell S",
+          "type": "array"
+        },
+        "forbidden_positions": {
+          "items": {
+            "type": "boolean"
+          },
+          "title": "Forbidden Positions",
+          "type": "array"
+        },
+        "maximum_removal_m": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "title": "Maximum Removal M",
+          "type": "array"
+        },
+        "residual_tolerance_m": {
+          "exclusiveMinimum": 0,
+          "title": "Residual Tolerance M",
+          "type": "number"
+        },
+        "origin": {
+          "const": "REFERENCE_EXAMPLE",
+          "default": "REFERENCE_EXAMPLE",
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surface_id",
+        "frame_id",
+        "absolute_reference_id",
+        "surface_state",
+        "height_error_m",
+        "valid",
+        "response_m_per_s",
+        "maximum_dwell_s",
+        "forbidden_positions",
+        "maximum_removal_m",
+        "residual_tolerance_m"
+      ],
+      "title": "TifRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "TIF_REFERENCE",
+      "default": "TIF_REFERENCE",
+      "title": "Kind",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/TifRequest"
+    },
+    "dwell_s": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Dwell S",
+      "type": "array"
+    },
+    "removal_m": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Removal M",
+      "type": "array"
+    },
+    "residual_m": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Residual M",
+      "type": "array"
+    },
+    "solver_status": {
+      "title": "Solver Status",
+      "type": "string"
+    },
+    "feasible": {
+      "title": "Feasible",
+      "type": "boolean"
+    },
+    "work_order_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Work Order Allowed",
+      "type": "boolean"
+    },
+    "diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request",
+    "dwell_s",
+    "removal_m",
+    "residual_m",
+    "solver_status",
+    "feasible",
+    "diagnostics"
+  ],
+  "title": "TifResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "x_m": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 65,
+      "minItems": 4,
+      "title": "X M",
+      "type": "array"
+    },
+    "y_m": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 65,
+      "minItems": 4,
+      "title": "Y M",
+      "type": "array"
+    },
+    "sag_m": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Sag M",
+      "type": "array"
+    },
+    "valid": {
+      "items": {
+        "items": {
+          "type": "boolean"
+        },
+        "type": "array"
+      },
+      "title": "Valid",
+      "type": "array"
+    },
+    "interpolation": {
+      "const": "CUBIC_SPLINE_COMPLETE_GRID",
+      "default": "CUBIC_SPLINE_COMPLETE_GRID",
+      "title": "Interpolation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "x_m",
+    "y_m",
+    "sag_m",
+    "valid"
+  ],
+  "title": "GridSag",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

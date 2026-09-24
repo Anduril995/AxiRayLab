@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "channel_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "metric": {
+      "enum": [
+        "centroid_x_m",
+        "centroid_y_m",
+        "received_power_w",
+        "transmission",
+        "mode_coupling",
+        "coupled_power_w",
+        "encircled_80_radius_rad",
+        "rms_radius_m"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "number"
+    },
+    "scale": {
+      "exclusiveMinimum": 0,
+      "title": "Scale",
+      "type": "number"
+    },
+    "weight": {
+      "default": 1.0,
+      "exclusiveMinimum": 0,
+      "title": "Weight",
+      "type": "number"
+    }
+  },
+  "required": [
+    "channel_id",
+    "metric",
+    "unit",
+    "target",
+    "scale"
+  ],
+  "title": "DesignObjective",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

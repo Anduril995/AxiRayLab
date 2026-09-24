@@ -1,0 +1,203 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "assessment": {
+      "const": "INCONCLUSIVE",
+      "title": "Assessment",
+      "type": "string"
+    },
+    "propagation_model": {
+      "const": "GEOMETRIC_EXIT_PUPIL_THEN_SCALAR_DIFFRACTION",
+      "title": "Propagation Model",
+      "type": "string"
+    },
+    "reference_frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Reference Frame Id",
+      "type": "string"
+    },
+    "removed_modes": {
+      "items": {
+        "const": "PISTON_ONLY",
+        "type": "string"
+      },
+      "title": "Removed Modes",
+      "type": "array"
+    },
+    "opd_reference_m": {
+      "title": "Opd Reference M",
+      "type": "number"
+    },
+    "pupil_power_w": {
+      "title": "Pupil Power W",
+      "type": "number"
+    },
+    "far_power_w": {
+      "title": "Far Power W",
+      "type": "number"
+    },
+    "received_plane_power_w": {
+      "title": "Received Plane Power W",
+      "type": "number"
+    },
+    "mapping_relative_power_error": {
+      "title": "Mapping Relative Power Error",
+      "type": "number"
+    },
+    "far_edge_fraction": {
+      "title": "Far Edge Fraction",
+      "type": "number"
+    },
+    "receiving_edge_fraction": {
+      "title": "Receiving Edge Fraction",
+      "type": "number"
+    },
+    "mode_coupling": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Mode Coupling",
+      "type": "number"
+    },
+    "coupled_power_w": {
+      "title": "Coupled Power W",
+      "type": "number"
+    },
+    "centroid_rad": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Centroid Rad",
+      "type": "array"
+    },
+    "peak_rad": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Peak Rad",
+      "type": "array"
+    },
+    "encircled_80_radius_rad": {
+      "title": "Encircled 80 Radius Rad",
+      "type": "number"
+    },
+    "gaussian_half_angle_rad": {
+      "default": null,
+      "title": "Gaussian Half Angle Rad",
+      "type": "null"
+    },
+    "gaussian_half_angle_status": {
+      "const": "NOT_FITTED",
+      "title": "Gaussian Half Angle Status",
+      "type": "string"
+    },
+    "samples": {
+      "title": "Samples",
+      "type": "integer"
+    },
+    "padding": {
+      "title": "Padding",
+      "type": "integer"
+    },
+    "pupil_dx_m": {
+      "exclusiveMinimum": 0,
+      "title": "Pupil Dx M",
+      "type": "number"
+    },
+    "theta_step_rad": {
+      "exclusiveMinimum": 0,
+      "title": "Theta Step Rad",
+      "type": "number"
+    },
+    "fresnel_distance_m": {
+      "title": "Fresnel Distance M",
+      "type": "number"
+    },
+    "far_preview": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Far Preview",
+      "type": "array"
+    },
+    "preview_theta_rad": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Preview Theta Rad",
+      "type": "array"
+    },
+    "preview_only": {
+      "const": true,
+      "title": "Preview Only",
+      "type": "boolean"
+    },
+    "diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "engine_version",
+    "assessment",
+    "propagation_model",
+    "reference_frame_id",
+    "removed_modes",
+    "opd_reference_m",
+    "pupil_power_w",
+    "far_power_w",
+    "received_plane_power_w",
+    "mapping_relative_power_error",
+    "far_edge_fraction",
+    "receiving_edge_fraction",
+    "mode_coupling",
+    "coupled_power_w",
+    "centroid_rad",
+    "peak_rad",
+    "encircled_80_radius_rad",
+    "gaussian_half_angle_status",
+    "samples",
+    "padding",
+    "pupil_dx_m",
+    "theta_step_rad",
+    "fresnel_distance_m",
+    "far_preview",
+    "preview_theta_rad",
+    "preview_only",
+    "diagnostics"
+  ],
+  "title": "WaveSummary",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

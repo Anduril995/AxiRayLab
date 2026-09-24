@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "refractive_index": {
+      "exclusiveMinimum": 0,
+      "title": "Refractive Index",
+      "type": "number"
+    },
+    "wavelength_range_m": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      ],
+      "title": "Wavelength Range M",
+      "type": "array"
+    },
+    "model": {
+      "const": "CONSTANT_IN_BAND",
+      "default": "CONSTANT_IN_BAND",
+      "title": "Model",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "refractive_index",
+    "wavelength_range_m"
+  ],
+  "title": "Material",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

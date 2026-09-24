@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "AlgorithmPipeline": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "preprocess": {
+          "default": "identity",
+          "enum": [
+            "identity",
+            "gaussian"
+          ],
+          "title": "Preprocess",
+          "type": "string"
+        },
+        "phase": {
+          "default": "unwrap-xy",
+          "enum": [
+            "unwrap-xy",
+            "unwrap-yx"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "gaussian_sigma_px": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Gaussian Sigma Px",
+          "type": "number"
+        }
+      },
+      "title": "AlgorithmPipeline",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "pipeline": {
+      "$ref": "#/$defs/AlgorithmPipeline"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "pipeline"
+  ],
+  "title": "AlgorithmUpdate",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,937 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "kind": {
+          "default": "json",
+          "enum": [
+            "json",
+            "array"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "<f8",
+                "<c16"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "shape": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "frame_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Id"
+        },
+        "axis_order": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Axis Order",
+          "type": "array"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer"
+        }
+      },
+      "required": [
+        "hash",
+        "size_bytes"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "Assembly": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "element_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Element Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "frame_id",
+        "element_ids"
+      ],
+      "title": "Assembly",
+      "type": "object"
+    },
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "wavelength_m": {
+          "exclusiveMinimum": 0,
+          "title": "Wavelength M",
+          "type": "number"
+        },
+        "source_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "detector_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Detector Id",
+          "type": "string"
+        },
+        "ordered_interactions": {
+          "items": {
+            "$ref": "#/$defs/Interaction"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Ordered Interactions",
+          "type": "array"
+        },
+        "polarization": {
+          "const": "SCALAR_APPROVED",
+          "default": "SCALAR_APPROVED",
+          "title": "Polarization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wavelength_m",
+        "source_id",
+        "detector_id",
+        "ordered_interactions"
+      ],
+      "title": "Channel",
+      "type": "object"
+    },
+    "Detector": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "surface_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Surface Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "surface_id"
+      ],
+      "title": "Detector",
+      "type": "object"
+    },
+    "Element": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "surface_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Surface Ids",
+          "type": "array"
+        },
+        "mount_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Mount Id",
+          "type": "string"
+        },
+        "state": {
+          "default": "UNKNOWN",
+          "enum": [
+            "UNCOATED_LOOSE",
+            "COATED_LOOSE",
+            "DRY_ASSEMBLED",
+            "WET_BOND",
+            "GELLED",
+            "FULLY_CURED",
+            "RELEASED",
+            "UNKNOWN"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "coating": {
+          "default": "UNQUALIFIED",
+          "title": "Coating",
+          "type": "string"
+        },
+        "allowed_action_families": {
+          "default": [],
+          "items": {
+            "enum": [
+              "REFERENCE_POSE",
+              "REFERENCE_PRESCRIPTION"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Action Families",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "surface_ids",
+        "mount_id"
+      ],
+      "title": "Element",
+      "type": "object"
+    },
+    "GridSag": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "x_m": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 65,
+          "minItems": 4,
+          "title": "X M",
+          "type": "array"
+        },
+        "y_m": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 65,
+          "minItems": 4,
+          "title": "Y M",
+          "type": "array"
+        },
+        "sag_m": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Sag M",
+          "type": "array"
+        },
+        "valid": {
+          "items": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "title": "Valid",
+          "type": "array"
+        },
+        "interpolation": {
+          "const": "CUBIC_SPLINE_COMPLETE_GRID",
+          "default": "CUBIC_SPLINE_COMPLETE_GRID",
+          "title": "Interpolation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x_m",
+        "y_m",
+        "sag_m",
+        "valid"
+      ],
+      "title": "GridSag",
+      "type": "object"
+    },
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "surface_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Surface Id",
+          "type": "string"
+        },
+        "reverse_media": {
+          "default": false,
+          "title": "Reverse Media",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "surface_id"
+      ],
+      "title": "Interaction",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "refractive_index": {
+          "exclusiveMinimum": 0,
+          "title": "Refractive Index",
+          "type": "number"
+        },
+        "wavelength_range_m": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Wavelength Range M",
+          "type": "array"
+        },
+        "model": {
+          "const": "CONSTANT_IN_BAND",
+          "default": "CONSTANT_IN_BAND",
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "refractive_index",
+        "wavelength_range_m"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "COLLIMATED_GAUSSIAN",
+          "default": "COLLIMATED_GAUSSIAN",
+          "title": "Type",
+          "type": "string"
+        },
+        "origin_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin M",
+          "type": "array"
+        },
+        "direction": {
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Direction",
+          "type": "array"
+        },
+        "waist_radius_m": {
+          "exclusiveMinimum": 0,
+          "title": "Waist Radius M",
+          "type": "number"
+        },
+        "half_width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Half Width M",
+          "type": "number"
+        },
+        "power_w": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Power W",
+          "type": "number"
+        },
+        "medium_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Medium Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "frame_id",
+        "waist_radius_m",
+        "half_width_m",
+        "medium_id"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "geometry": {
+          "enum": [
+            "PLANE",
+            "SPHERE",
+            "CONIC",
+            "EVEN_ASPHERE",
+            "GRID_SAG"
+          ],
+          "title": "Geometry",
+          "type": "string"
+        },
+        "curvature_per_m": {
+          "default": 0.0,
+          "title": "Curvature Per M",
+          "type": "number"
+        },
+        "conic": {
+          "default": 0.0,
+          "title": "Conic",
+          "type": "number"
+        },
+        "even_coefficients": {
+          "default": [],
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 6,
+          "title": "Even Coefficients",
+          "type": "array"
+        },
+        "grid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GridSag"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "interaction": {
+          "enum": [
+            "REFLECT",
+            "REFRACT",
+            "PASS",
+            "DETECT"
+          ],
+          "title": "Interaction",
+          "type": "string"
+        },
+        "aperture_radius_m": {
+          "exclusiveMinimum": 0,
+          "title": "Aperture Radius M",
+          "type": "number"
+        },
+        "medium_before": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Medium Before",
+          "type": "string"
+        },
+        "medium_after": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Medium After",
+          "type": "string"
+        },
+        "power_transmission": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Power Transmission",
+          "type": "number"
+        },
+        "error_map_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "frame_id",
+        "geometry",
+        "interaction",
+        "aperture_radius_m",
+        "medium_before",
+        "medium_after"
+      ],
+      "title": "Surface",
+      "type": "object"
+    },
+    "SystemFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "default": "WORLD",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "translation_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Translation M",
+          "type": "array"
+        },
+        "quaternion_wxyz": {
+          "default": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Quaternion Wxyz",
+          "type": "array"
+        },
+        "pivot_local_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pivot Local M",
+          "type": "array"
+        },
+        "calibration_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "covariance_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "SystemFrame",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "origin": {
+      "default": "REFERENCE_EXAMPLE",
+      "enum": [
+        "REFERENCE_EXAMPLE",
+        "SIMULATED"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "qualification": {
+      "const": "UNQUALIFIED_REFERENCE",
+      "default": "UNQUALIFIED_REFERENCE",
+      "title": "Qualification",
+      "type": "string"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/SystemFrame"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Frames",
+      "type": "array"
+    },
+    "surfaces": {
+      "items": {
+        "$ref": "#/$defs/Surface"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Surfaces",
+      "type": "array"
+    },
+    "elements": {
+      "items": {
+        "$ref": "#/$defs/Element"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Elements",
+      "type": "array"
+    },
+    "assemblies": {
+      "items": {
+        "$ref": "#/$defs/Assembly"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Assemblies",
+      "type": "array"
+    },
+    "channels": {
+      "items": {
+        "$ref": "#/$defs/Channel"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Channels",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "detectors": {
+      "items": {
+        "$ref": "#/$defs/Detector"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Detectors",
+      "type": "array"
+    },
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/Material"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Materials",
+      "type": "array"
+    }
+  },
+  "required": [
+    "frames",
+    "surfaces",
+    "elements",
+    "assemblies",
+    "channels",
+    "sources",
+    "detectors",
+    "materials"
+  ],
+  "title": "OpticalSystem",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

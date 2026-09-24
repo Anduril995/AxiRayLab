@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "beta_rad": {
+      "maximum": 0.0001,
+      "minimum": -0.0001,
+      "title": "Beta Rad",
+      "type": "number"
+    }
+  },
+  "required": [
+    "beta_rad"
+  ],
+  "title": "EditParameters",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

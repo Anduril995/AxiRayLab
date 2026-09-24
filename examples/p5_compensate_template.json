@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "estimate_ref": {
+    "schema_version": "1.0",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "kind": "json",
+    "size_bytes": 1,
+    "dtype": null,
+    "shape": [],
+    "unit": null,
+    "frame_id": null,
+    "axis_order": [],
+    "producer": null
+  },
+  "action": {
+    "schema_version": "1.0",
+    "family": "RIGID_POSE_ADJUST",
+    "element_id": "E_DET",
+    "frame_id": "DET_FRAME",
+    "serial_number": "REFERENCE_DETECTOR",
+    "pose_lower": [
+      -0.001,
+      -0.001,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pose_upper": [
+      0.001,
+      0.001,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pose_tolerance": [
+      1e-8,
+      1e-8,
+      1e-8,
+      1e-7,
+      1e-7,
+      1e-7
+    ],
+    "allow_axial_drop": false,
+    "support_xy_m": [],
+    "minimum_removal_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maximum_removal_m": [
+      1e-6,
+      1e-6,
+      1e-6
+    ],
+    "old_shim_thickness_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shim_options": [],
+    "shim_material_id": null,
+    "minimum_shim_area_m2": 0.0,
+    "maximum_parallelism_rad": 0.0001,
+    "process_covariance": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "origin": "REFERENCE_EXAMPLE"
+  },
+  "requirements": {
+    "schema_version": "1.0",
+    "id": "REFERENCE_ZERO_CENTROID",
+    "origin": "REFERENCE_EXAMPLE",
+    "hard_constraints": [
+      {
+        "schema_version": "1.0",
+        "id": "POWER",
+        "channel_id": "CH1550",
+        "metric": "received_power_w",
+        "unit": "W",
+        "sense": "LOWER",
+        "limit": 0.95,
+        "scale": 1.0,
+        "guard": 0.0
+      },
+      {
+        "schema_version": "1.0",
+        "id": "X_UPPER",
+        "channel_id": "CH1550",
+        "metric": "centroid_x_m",
+        "unit": "m",
+        "sense": "UPPER",
+        "limit": 1e-6,
+        "scale": 1e-6,
+        "guard": 0.0
+      },
+      {
+        "schema_version": "1.0",
+        "id": "X_LOWER",
+        "channel_id": "CH1550",
+        "metric": "centroid_x_m",
+        "unit": "m",
+        "sense": "LOWER",
+        "limit": -1e-6,
+        "scale": 1e-6,
+        "guard": 0.0
+      },
+      {
+        "schema_version": "1.0",
+        "id": "Y_UPPER",
+        "channel_id": "CH1550",
+        "metric": "centroid_y_m",
+        "unit": "m",
+        "sense": "UPPER",
+        "limit": 1e-6,
+        "scale": 1e-6,
+        "guard": 0.0
+      },
+      {
+        "schema_version": "1.0",
+        "id": "Y_LOWER",
+        "channel_id": "CH1550",
+        "metric": "centroid_y_m",
+        "unit": "m",
+        "sense": "LOWER",
+        "limit": -1e-6,
+        "scale": 1e-6,
+        "guard": 0.0
+      }
+    ],
+    "frame_separations": [],
+    "scope": "FINITE_SCENARIO_OPTICAL_FEASIBILITY"
+  },
+  "soft_objectives": [
+    {
+      "schema_version": "1.0",
+      "channel_id": "CH1550",
+      "metric": "centroid_x_m",
+      "unit": "m",
+      "target": 0.0,
+      "scale": 1e-6,
+      "weight": 1.0
+    },
+    {
+      "schema_version": "1.0",
+      "channel_id": "CH1550",
+      "metric": "centroid_y_m",
+      "unit": "m",
+      "target": 0.0,
+      "scale": 1e-6,
+      "weight": 1.0
+    }
+  ],
+  "analyses": [],
+  "bond_model_ref": null,
+  "bond_features": [],
+  "glue_id": null,
+  "batch_id": null,
+  "temperature_k": 293.15,
+  "uncertainty_samples": 16,
+  "seed": 42,
+  "max_evaluations": 500
+}

@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "expected_asset_revision": {
+      "minimum": 0,
+      "title": "Expected Asset Revision",
+      "type": "integer"
+    },
+    "decision": {
+      "enum": [
+        "APPROVED",
+        "REVOKED"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "license_expression": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "License Expression",
+      "type": "string"
+    },
+    "license_text": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "License Text",
+      "type": "string"
+    },
+    "review_notes": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Review Notes",
+      "type": "string"
+    },
+    "allowed_uses": {
+      "default": [],
+      "items": {
+        "const": "LOCAL_RETRIEVAL",
+        "type": "string"
+      },
+      "title": "Allowed Uses",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_id",
+    "expected_asset_revision",
+    "decision",
+    "license_expression",
+    "license_text",
+    "review_notes"
+  ],
+  "title": "KnowledgeReview",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

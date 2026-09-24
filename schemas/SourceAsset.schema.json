@@ -1,0 +1,296 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "kind": {
+          "default": "json",
+          "enum": [
+            "json",
+            "array"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "<f8",
+                "<c16"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "shape": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "frame_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Id"
+        },
+        "axis_order": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Axis Order",
+          "type": "array"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer"
+        }
+      },
+      "required": [
+        "hash",
+        "size_bytes"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "DOCUMENT",
+      "default": "DOCUMENT",
+      "title": "Kind",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    },
+    "upstream_owner": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Upstream Owner",
+      "type": "string"
+    },
+    "source_uri": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "upstream_revision": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Upstream Revision",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "document_ref": {
+      "$ref": "#/$defs/ArtifactRef"
+    },
+    "scope": {
+      "const": "PROJECT",
+      "default": "PROJECT",
+      "title": "Scope",
+      "type": "string"
+    },
+    "review_status": {
+      "default": "QUARANTINED",
+      "enum": [
+        "QUARANTINED",
+        "APPROVED",
+        "REVOKED"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "license_expression": {
+      "default": "UNKNOWN",
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "License Expression",
+      "type": "string"
+    },
+    "license_file_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "notes_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "allowed_uses": {
+      "default": [],
+      "items": {
+        "const": "LOCAL_RETRIEVAL",
+        "type": "string"
+      },
+      "title": "Allowed Uses",
+      "type": "array"
+    },
+    "redistribution_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Redistribution Allowed",
+      "type": "boolean"
+    },
+    "training_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Training Allowed",
+      "type": "boolean"
+    },
+    "commercial_use_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Commercial Use Allowed",
+      "type": "boolean"
+    },
+    "reviewer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer"
+    },
+    "reviewed_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewed At"
+    },
+    "revision": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "asset_id",
+    "project_id",
+    "title",
+    "upstream_owner",
+    "source_uri",
+    "upstream_revision",
+    "sha256",
+    "document_ref"
+  ],
+  "title": "SourceAsset",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

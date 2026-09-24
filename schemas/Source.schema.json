@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "type": {
+      "const": "COLLIMATED_GAUSSIAN",
+      "default": "COLLIMATED_GAUSSIAN",
+      "title": "Type",
+      "type": "string"
+    },
+    "origin_m": {
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Origin M",
+      "type": "array"
+    },
+    "direction": {
+      "default": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Direction",
+      "type": "array"
+    },
+    "waist_radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Waist Radius M",
+      "type": "number"
+    },
+    "half_width_m": {
+      "exclusiveMinimum": 0,
+      "title": "Half Width M",
+      "type": "number"
+    },
+    "power_w": {
+      "default": 1.0,
+      "exclusiveMinimum": 0,
+      "title": "Power W",
+      "type": "number"
+    },
+    "medium_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Medium Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "frame_id",
+    "waist_radius_m",
+    "half_width_m",
+    "medium_id"
+  ],
+  "title": "Source",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

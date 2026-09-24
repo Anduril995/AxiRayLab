@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "AlgorithmExecution": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "parameters"
+      ],
+      "title": "AlgorithmExecution",
+      "type": "object"
+    },
+    "AlgorithmPipeline": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "preprocess": {
+          "default": "identity",
+          "enum": [
+            "identity",
+            "gaussian"
+          ],
+          "title": "Preprocess",
+          "type": "string"
+        },
+        "phase": {
+          "default": "unwrap-xy",
+          "enum": [
+            "unwrap-xy",
+            "unwrap-yx"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "gaussian_sigma_px": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Gaussian Sigma Px",
+          "type": "number"
+        }
+      },
+      "title": "AlgorithmPipeline",
+      "type": "object"
+    },
+    "FringeCoefficient": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value_m": {
+          "title": "Value M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value_m"
+      ],
+      "title": "FringeCoefficient",
+      "type": "object"
+    },
+    "FringeMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pv_m": {
+          "minimum": 0,
+          "title": "Pv M",
+          "type": "number"
+        },
+        "rms_m": {
+          "minimum": 0,
+          "title": "Rms M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pv_m",
+        "rms_m"
+      ],
+      "title": "FringeMetrics",
+      "type": "object"
+    },
+    "FringeQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sideband_energy_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Sideband Energy Fraction",
+          "type": "number"
+        },
+        "min_modulation": {
+          "minimum": 0,
+          "title": "Min Modulation",
+          "type": "number"
+        },
+        "high_frequency_rms": {
+          "minimum": 0,
+          "title": "High Frequency Rms",
+          "type": "number"
+        },
+        "valid_pixels": {
+          "exclusiveMinimum": 0,
+          "title": "Valid Pixels",
+          "type": "integer"
+        },
+        "unwrap_order_difference_rad": {
+          "minimum": 0,
+          "title": "Unwrap Order Difference Rad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "sideband_energy_fraction",
+        "min_modulation",
+        "high_frequency_rms",
+        "valid_pixels",
+        "unwrap_order_difference_rad"
+      ],
+      "title": "FringeQuality",
+      "type": "object"
+    },
+    "FringeSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pipeline": {
+          "$ref": "#/$defs/AlgorithmPipeline"
+        },
+        "wavelength_m": {
+          "default": 6.328e-07,
+          "exclusiveMinimum": 0,
+          "maximum": 0.001,
+          "title": "Wavelength M",
+          "type": "number"
+        },
+        "carrier_x": {
+          "default": 0.125,
+          "maximum": 0.45,
+          "minimum": -0.45,
+          "title": "Carrier X",
+          "type": "number"
+        },
+        "carrier_y": {
+          "default": 0.0625,
+          "maximum": 0.45,
+          "minimum": -0.45,
+          "title": "Carrier Y",
+          "type": "number"
+        },
+        "bandwidth": {
+          "default": 0.035,
+          "maximum": 0.15,
+          "minimum": 0.005,
+          "title": "Bandwidth",
+          "type": "number"
+        },
+        "aperture_fraction": {
+          "default": 0.65,
+          "maximum": 0.8,
+          "minimum": 0.2,
+          "title": "Aperture Fraction",
+          "type": "number"
+        },
+        "phase_sign": {
+          "default": 1,
+          "enum": [
+            -1,
+            1
+          ],
+          "title": "Phase Sign",
+          "type": "integer"
+        },
+        "remove_tilt": {
+          "default": true,
+          "title": "Remove Tilt",
+          "type": "boolean"
+        },
+        "reference": {
+          "default": "所填载频定义的平面参考波",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "roi": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roi"
+        }
+      },
+      "title": "FringeSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "algorithms": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AlgorithmExecution"
+      },
+      "title": "Algorithms",
+      "type": "array"
+    },
+    "backend_id": {
+      "const": "fft-carrier",
+      "default": "fft-carrier",
+      "title": "Backend Id",
+      "type": "string"
+    },
+    "backend_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Backend Version",
+      "type": "string"
+    },
+    "settings": {
+      "$ref": "#/$defs/FringeSettings"
+    },
+    "raw_metrics": {
+      "$ref": "#/$defs/FringeMetrics"
+    },
+    "metrics": {
+      "$ref": "#/$defs/FringeMetrics"
+    },
+    "residual_metrics": {
+      "$ref": "#/$defs/FringeMetrics"
+    },
+    "quality": {
+      "$ref": "#/$defs/FringeQuality"
+    },
+    "zernike": {
+      "items": {
+        "$ref": "#/$defs/FringeCoefficient"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Zernike",
+      "type": "array"
+    },
+    "basis": {
+      "title": "Basis",
+      "type": "string"
+    },
+    "assessment": {
+      "const": "INCONCLUSIVE",
+      "default": "INCONCLUSIVE",
+      "title": "Assessment",
+      "type": "string"
+    },
+    "reference": {
+      "title": "Reference",
+      "type": "string"
+    },
+    "suggestions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Suggestions",
+      "type": "array"
+    },
+    "origin": {
+      "enum": [
+        "MEASURED",
+        "REFERENCE_EXAMPLE"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "image_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Image Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "settings",
+    "raw_metrics",
+    "metrics",
+    "residual_metrics",
+    "quality",
+    "zernike",
+    "basis",
+    "reference",
+    "suggestions",
+    "origin",
+    "image_sha256"
+  ],
+  "title": "FringeResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

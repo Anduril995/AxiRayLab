@@ -1,0 +1,396 @@
+{
+  "$defs": {
+    "Frame": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "default": "M1-MOUNT-WORLD-ALIGNED",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "const": "WORLD",
+          "default": "WORLD",
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "translation_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Translation M",
+          "type": "array"
+        },
+        "quaternion_wxyz": {
+          "default": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Quaternion Wxyz",
+          "type": "array"
+        },
+        "pivot_local_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pivot Local M",
+          "type": "array"
+        }
+      },
+      "title": "Frame",
+      "type": "object"
+    },
+    "OpticalModelSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "origin": {
+          "const": "REFERENCE_EXAMPLE",
+          "default": "REFERENCE_EXAMPLE",
+          "title": "Origin",
+          "type": "string"
+        },
+        "element_id": {
+          "const": "M1",
+          "default": "M1",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "surface_id": {
+          "const": "M1-FRONT",
+          "default": "M1-FRONT",
+          "title": "Surface Id",
+          "type": "string"
+        },
+        "frame": {
+          "$ref": "#/$defs/Frame"
+        },
+        "normal_local": {
+          "default": [
+            -0.7071067811865476,
+            0.0,
+            0.7071067811865476
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Normal Local",
+          "type": "array"
+        },
+        "source_origin_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Source Origin M",
+          "type": "array"
+        },
+        "source_direction": {
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Source Direction",
+          "type": "array"
+        },
+        "detector_point_m": {
+          "default": [
+            0.2,
+            0.0,
+            0.1
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Detector Point M",
+          "type": "array"
+        },
+        "detector_normal": {
+          "default": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Detector Normal",
+          "type": "array"
+        },
+        "wavelength_m": {
+          "default": 1.55e-06,
+          "exclusiveMinimum": 0,
+          "title": "Wavelength M",
+          "type": "number"
+        },
+        "beta_rad": {
+          "default": 1e-05,
+          "maximum": 0.0001,
+          "minimum": -0.0001,
+          "title": "Beta Rad",
+          "type": "number"
+        },
+        "support_xy_m": {
+          "default": [
+            [
+              -0.01,
+              0.0
+            ],
+            [
+              0.01,
+              0.0
+            ],
+            [
+              0.0,
+              0.02
+            ]
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Support Xy M",
+          "type": "array"
+        },
+        "support_pose": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Support Pose",
+          "type": "array"
+        },
+        "engine": {
+          "const": "optiland",
+          "default": "optiland",
+          "title": "Engine",
+          "type": "string"
+        },
+        "qualification": {
+          "const": "UNQUALIFIED_REFERENCE",
+          "default": "UNQUALIFIED_REFERENCE",
+          "title": "Qualification",
+          "type": "string"
+        }
+      },
+      "title": "OpticalModelSnapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "active_revision": {
+      "title": "Active Revision",
+      "type": "integer"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/OpticalModelSnapshot"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "active_revision",
+    "snapshot"
+  ],
+  "title": "Project",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

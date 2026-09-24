@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "search_samples": {
+      "default": 16,
+      "maximum": 64,
+      "minimum": 16,
+      "title": "Search Samples",
+      "type": "integer"
+    },
+    "validation_samples": {
+      "default": 32,
+      "maximum": 128,
+      "minimum": 32,
+      "title": "Validation Samples",
+      "type": "integer"
+    }
+  },
+  "title": "DesignSampling",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "value_si": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value Si"
+    },
+    "unit_si": {
+      "enum": [
+        "m",
+        "rad"
+      ],
+      "title": "Unit Si",
+      "type": "string"
+    },
+    "origin": {
+      "default": "REFERENCE_EXAMPLE",
+      "enum": [
+        "MEASURED",
+        "SIMULATED",
+        "PREDICTED_PROCESS",
+        "REFERENCE_EXAMPLE"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "assessment": {
+      "default": "INCONCLUSIVE",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNMEASURED",
+        "INCONCLUSIVE",
+        "OUT_OF_DOMAIN"
+      ],
+      "title": "Assessment",
+      "type": "string"
+    },
+    "limit_si": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Limit Si"
+    },
+    "reference_frame_id": {
+      "default": "WORLD",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Reference Frame Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "snapshot_id",
+    "value_si",
+    "unit_si"
+  ],
+  "title": "MetricResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

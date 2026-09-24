@@ -1,0 +1,361 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "kind": {
+          "default": "json",
+          "enum": [
+            "json",
+            "array"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "<f8",
+                "<c16"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "shape": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "frame_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Id"
+        },
+        "axis_order": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Axis Order",
+          "type": "array"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer"
+        }
+      },
+      "required": [
+        "hash",
+        "size_bytes"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "MeasurementCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "channel_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "centroid_x_m",
+            "centroid_y_m",
+            "angle_x_rad",
+            "angle_y_rad"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "instrument_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Instrument Id",
+          "type": "string"
+        },
+        "expected_std_si": {
+          "exclusiveMinimum": 0,
+          "title": "Expected Std Si",
+          "type": "number"
+        },
+        "duration_s": {
+          "exclusiveMinimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "independent_noise": {
+          "const": true,
+          "default": true,
+          "title": "Independent Noise",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "channel_id",
+        "frame_id",
+        "metric",
+        "instrument_id",
+        "expected_std_si",
+        "duration_s"
+      ],
+      "title": "MeasurementCandidate",
+      "type": "object"
+    },
+    "StateVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "component": {
+          "enum": [
+            "local_tx",
+            "local_ty",
+            "local_tz",
+            "local_rx",
+            "local_ry",
+            "local_rz"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "rad"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "TARGET",
+            "NUISANCE"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "number"
+        },
+        "maximum_std": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Std",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "frame_id",
+        "component",
+        "unit",
+        "role",
+        "scale",
+        "lower",
+        "upper",
+        "maximum_std"
+      ],
+      "title": "StateVariable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "measurement_ref": {
+      "$ref": "#/$defs/ArtifactRef"
+    },
+    "target_element_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Target Element Id",
+      "type": "string"
+    },
+    "target_frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Target Frame Id",
+      "type": "string"
+    },
+    "variables": {
+      "items": {
+        "$ref": "#/$defs/StateVariable"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Variables",
+      "type": "array"
+    },
+    "measurement_library": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MeasurementCandidate"
+      },
+      "maxItems": 8,
+      "title": "Measurement Library",
+      "type": "array"
+    },
+    "measurement_round": {
+      "default": 0,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Measurement Round",
+      "type": "integer"
+    },
+    "samples": {
+      "default": 32,
+      "maximum": 64,
+      "minimum": 16,
+      "title": "Samples",
+      "type": "integer"
+    },
+    "max_evaluations": {
+      "default": 300,
+      "maximum": 1500,
+      "minimum": 30,
+      "title": "Max Evaluations",
+      "type": "integer"
+    },
+    "max_whitened_rms": {
+      "default": 3.0,
+      "exclusiveMinimum": 0,
+      "title": "Max Whitened Rms",
+      "type": "number"
+    },
+    "derivative_error_budget_sigma": {
+      "default": 0.05,
+      "exclusiveMinimum": 0,
+      "title": "Derivative Error Budget Sigma",
+      "type": "number"
+    }
+  },
+  "required": [
+    "measurement_ref",
+    "target_element_id",
+    "target_frame_id",
+    "variables"
+  ],
+  "title": "StateEstimateRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

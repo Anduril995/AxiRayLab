@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "measurement_ref": {
+    "schema_version": "1.0",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "kind": "json",
+    "size_bytes": 1,
+    "dtype": null,
+    "shape": [],
+    "unit": null,
+    "frame_id": null,
+    "axis_order": [],
+    "producer": null
+  },
+  "target_element_id": "E_DET",
+  "target_frame_id": "DET_FRAME",
+  "variables": [
+    {
+      "schema_version": "1.0",
+      "id": "X",
+      "frame_id": "DET_FRAME",
+      "component": "local_tx",
+      "unit": "m",
+      "role": "TARGET",
+      "scale": 0.0001,
+      "lower": -0.001,
+      "upper": 0.001,
+      "maximum_std": 1e-6
+    },
+    {
+      "schema_version": "1.0",
+      "id": "Y",
+      "frame_id": "DET_FRAME",
+      "component": "local_ty",
+      "unit": "m",
+      "role": "TARGET",
+      "scale": 0.0001,
+      "lower": -0.001,
+      "upper": 0.001,
+      "maximum_std": 1e-6
+    }
+  ],
+  "measurement_library": [],
+  "measurement_round": 0,
+  "samples": 32,
+  "max_evaluations": 300,
+  "max_whitened_rms": 3.0,
+  "derivative_error_budget_sigma": 0.05
+}

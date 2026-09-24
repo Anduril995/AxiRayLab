@@ -1,0 +1,148 @@
+{
+  "project": "scikit-image",
+  "version": "0.25.2",
+  "commit": "e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae",
+  "source_archive_only": true,
+  "files": [
+    {
+      "path": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/LICENSE.txt",
+      "sha256": "611d3207504dcb4a808df209d2e7c9b4f2e89fe690f84735c0d548160966b527",
+      "bytes": 6435
+    },
+    {
+      "path": "skimage/filters/thresholding.py",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/filters/thresholding.py",
+      "sha256": "d0db935f85506c0daf44337c56a01d20de07953901f88b61059d5db12a1a65fd",
+      "bytes": 47905
+    },
+    {
+      "path": "skimage/registration/_phase_cross_correlation.py",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/registration/_phase_cross_correlation.py",
+      "sha256": "2e0d20b2b22e8d4d9f232b529c79bae0fe795e5616a55b9782494e54f29640c1",
+      "bytes": 17867
+    },
+    {
+      "path": "skimage/restoration/_denoise.py",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_denoise.py",
+      "sha256": "fef3afbdbe12672965f967065033722cc48b91b3cb408896067b3b5bc8ba276b",
+      "bytes": 41403
+    },
+    {
+      "path": "skimage/restoration/_denoise_cy.pyx",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_denoise_cy.pyx",
+      "sha256": "737fa38f080af85c41156d2dfe758c499bc22790b9a8a50c976fbbe8653aa124",
+      "bytes": 7594
+    },
+    {
+      "path": "skimage/restoration/_nl_means_denoising.pyx",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_nl_means_denoising.pyx",
+      "sha256": "d29fc3ff7bf5f58e3f117a54d67b243b588437444b5a5f3b911e76c143c21504",
+      "bytes": 47741
+    },
+    {
+      "path": "skimage/restoration/_rolling_ball.py",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_rolling_ball.py",
+      "sha256": "ae78c4cb51b5217375ba1ef46e960b0f0a2eda922aa06ed61ed2a6ad3ff3d02a",
+      "bytes": 6851
+    },
+    {
+      "path": "skimage/restoration/_rolling_ball_cy.pyx",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_rolling_ball_cy.pyx",
+      "sha256": "25b405a3146562dede9cd4a09b0fff7f9c533bf9b005ca3b0bd3acc0d41e52fa",
+      "bytes": 8717
+    },
+    {
+      "path": "skimage/restoration/_unwrap_1d.pyx",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_unwrap_1d.pyx",
+      "sha256": "46ae760b0358633d405f7f9ca0ec2f6593b3cd8ef283912c9200263d8326de1f",
+      "bytes": 711
+    },
+    {
+      "path": "skimage/restoration/_unwrap_2d.pyx",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_unwrap_2d.pyx",
+      "sha256": "9dcd8300f0135a3fc260156bf74fd881175be36e2435e0e5bdefd5b7ed23927f",
+      "bytes": 1213
+    },
+    {
+      "path": "skimage/restoration/_unwrap_3d.pyx",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_unwrap_3d.pyx",
+      "sha256": "ab9236d39215f70c453672fec2856f0d7088e66d8841044043e314565d0c2af8",
+      "bytes": 1363
+    },
+    {
+      "path": "skimage/restoration/non_local_means.py",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/non_local_means.py",
+      "sha256": "7ed7103002f26e8bc2427f9a242302b1d994b59874058c79753f7001521914b2",
+      "bytes": 7718
+    },
+    {
+      "path": "skimage/restoration/unwrap.py",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/unwrap.py",
+      "sha256": "07178cd1c59d2a9412302114476bb3948e646d3af216d93cb642c1574cd70e7d",
+      "bytes": 4830
+    },
+    {
+      "path": "skimage/restoration/unwrap_2d_ljmu.c",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/unwrap_2d_ljmu.c",
+      "sha256": "f0b741b6010ae73ee1f24deccd6236b7640e481983ca05f8be28a859b40cec4f",
+      "bytes": 26102
+    },
+    {
+      "path": "skimage/restoration/unwrap_3d_ljmu.c",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/unwrap_3d_ljmu.c",
+      "sha256": "bd83f6657ea349e60dc464833d8e6b20f6e5c3591dd827ac17bb09a19cac9919",
+      "bytes": 47732
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "skimage-tv-chambolle",
+      "file": "skimage/restoration/_denoise.py",
+      "function": "denoise_tv_chambolle",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-bilateral",
+      "file": "skimage/restoration/_denoise.py",
+      "function": "denoise_bilateral",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-nl-means",
+      "file": "skimage/restoration/non_local_means.py",
+      "function": "denoise_nl_means",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-wavelet",
+      "file": "skimage/restoration/_denoise.py",
+      "function": "denoise_wavelet",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-rolling-ball",
+      "file": "skimage/restoration/_rolling_ball.py",
+      "function": "rolling_ball",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-quality-unwrap",
+      "file": "skimage/restoration/unwrap.py",
+      "function": "unwrap_phase",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-phase-correlation",
+      "file": "skimage/registration/_phase_cross_correlation.py",
+      "function": "phase_cross_correlation",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "skimage-otsu",
+      "file": "skimage/filters/thresholding.py",
+      "function": "threshold_otsu",
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

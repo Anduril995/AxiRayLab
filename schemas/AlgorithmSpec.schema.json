@@ -1,0 +1,89 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "preprocess",
+        "spectrum",
+        "phase",
+        "analysis"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "input": {
+      "title": "Input",
+      "type": "string"
+    },
+    "output": {
+      "title": "Output",
+      "type": "string"
+    },
+    "parameters": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "implementation": {
+      "title": "Implementation",
+      "type": "string"
+    },
+    "status": {
+      "default": "available",
+      "enum": [
+        "available",
+        "archived"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "source_url": {
+      "default": "",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "license": {
+      "default": "",
+      "title": "License",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "label",
+    "stage",
+    "description",
+    "input",
+    "output",
+    "parameters",
+    "implementation"
+  ],
+  "title": "AlgorithmSpec",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

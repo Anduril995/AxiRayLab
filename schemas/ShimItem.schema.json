@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "serial_number": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Serial Number",
+      "type": "string"
+    },
+    "thickness_m": {
+      "exclusiveMinimum": 0,
+      "title": "Thickness M",
+      "type": "number"
+    },
+    "standard_uncertainty_m": {
+      "minimum": 0,
+      "title": "Standard Uncertainty M",
+      "type": "number"
+    },
+    "material_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Material Id",
+      "type": "string"
+    },
+    "area_m2": {
+      "exclusiveMinimum": 0,
+      "title": "Area M2",
+      "type": "number"
+    },
+    "parallelism_rad": {
+      "minimum": 0,
+      "title": "Parallelism Rad",
+      "type": "number"
+    },
+    "available": {
+      "title": "Available",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "serial_number",
+    "thickness_m",
+    "standard_uncertainty_m",
+    "material_id",
+    "area_m2",
+    "parallelism_rad",
+    "available"
+  ],
+  "title": "ShimItem",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

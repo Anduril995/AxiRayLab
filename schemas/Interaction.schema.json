@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "surface_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Surface Id",
+      "type": "string"
+    },
+    "reverse_media": {
+      "default": false,
+      "title": "Reverse Media",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "surface_id"
+  ],
+  "title": "Interaction",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

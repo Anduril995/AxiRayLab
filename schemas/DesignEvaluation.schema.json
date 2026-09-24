@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "DesignConstraintResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "limit": {
+          "title": "Limit",
+          "type": "number"
+        },
+        "guard": {
+          "title": "Guard",
+          "type": "number"
+        },
+        "signed_margin": {
+          "title": "Signed Margin",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "assessment": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ],
+          "title": "Assessment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "value",
+        "limit",
+        "guard",
+        "signed_margin",
+        "unit",
+        "assessment"
+      ],
+      "title": "DesignConstraintResult",
+      "type": "object"
+    },
+    "DesignScenarioResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scenario_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "offsets": {
+          "patternProperties": {
+            "^[A-Za-z0-9_.:-]+$": {
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "title": "Offsets",
+          "type": "object"
+        },
+        "channels": {
+          "patternProperties": {
+            "^[A-Za-z0-9_.:-]+$": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "propertyNames": {
+                "enum": [
+                  "centroid_x_m",
+                  "centroid_y_m",
+                  "received_power_w",
+                  "transmission",
+                  "mode_coupling",
+                  "coupled_power_w",
+                  "encircled_80_radius_rad",
+                  "rms_radius_m"
+                ]
+              },
+              "type": "object"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "title": "Channels",
+          "type": "object"
+        },
+        "constraints": {
+          "items": {
+            "$ref": "#/$defs/DesignConstraintResult"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "offsets",
+        "channels",
+        "constraints"
+      ],
+      "title": "DesignScenarioResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "feasible": {
+      "title": "Feasible",
+      "type": "boolean"
+    },
+    "worst_margin": {
+      "title": "Worst Margin",
+      "type": "number"
+    },
+    "margins": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Margins",
+      "type": "array"
+    },
+    "objective": {
+      "title": "Objective",
+      "type": "number"
+    },
+    "scenario_losses": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Scenario Losses",
+      "type": "array"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/DesignScenarioResult"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "samples": {
+      "title": "Samples",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "feasible",
+    "worst_margin",
+    "margins",
+    "objective",
+    "scenario_losses",
+    "scenarios",
+    "samples"
+  ],
+  "title": "DesignEvaluation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

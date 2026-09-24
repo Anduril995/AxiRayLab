@@ -1,0 +1,216 @@
+[
+  {
+    "id": "identity",
+    "version": "1.0",
+    "label": "保留原始强度",
+    "stage": "preprocess",
+    "description": "不平滑输入，保留原始条纹细节。默认选择。",
+    "input": "灰度强度",
+    "output": "灰度强度",
+    "parameters": [],
+    "implementation": "compute/algorithm_steps.py:identity"
+  },
+  {
+    "id": "gaussian",
+    "version": "1.0",
+    "label": "高斯平滑",
+    "stage": "preprocess",
+    "description": "降低高频噪声，同时会影响条纹调制度；建议与原始强度结果对比。sigma范围0.1—1像素。",
+    "input": "灰度强度",
+    "output": "平滑强度",
+    "parameters": [
+      "gaussian_sigma_px"
+    ],
+    "implementation": "compute/algorithm_steps.py:gaussian"
+  },
+  {
+    "id": "fft-carrier",
+    "version": "1.0",
+    "label": "傅里叶载频解调",
+    "stage": "spectrum",
+    "description": "Hann窗、余弦侧带滤波与载频解调。适用于侧带可分离的单张连续载频条纹；载频及带宽在干涉页面填写。",
+    "input": "灰度强度",
+    "output": "包裹相位 rad",
+    "parameters": [
+      "carrier_x",
+      "carrier_y",
+      "bandwidth",
+      "phase_sign"
+    ],
+    "implementation": "compute/fringe.py:reconstruct"
+  },
+  {
+    "id": "unwrap-xy",
+    "version": "1.0",
+    "label": "双向校验解包：X→Y",
+    "stage": "phase",
+    "description": "先沿X再沿Y解包，以Y→X顺序校验；连续圆口径内两者不一致时拒绝计算。",
+    "input": "包裹相位 rad",
+    "output": "连续相位 rad",
+    "parameters": [],
+    "implementation": "compute/algorithm_steps.py:unwrap_xy"
+  },
+  {
+    "id": "unwrap-yx",
+    "version": "1.0",
+    "label": "双向校验解包：Y→X",
+    "stage": "phase",
+    "description": "先沿Y再沿X解包，以X→Y顺序校验；使用相同采样及一致性判据。",
+    "input": "包裹相位 rad",
+    "output": "连续相位 rad",
+    "parameters": [],
+    "implementation": "compute/algorithm_steps.py:unwrap_yx"
+  },
+  {
+    "id": "zernike-six",
+    "version": "1.0",
+    "label": "六项低阶像差与PV/RMS",
+    "stage": "analysis",
+    "description": "圆口径最小二乘拟合活塞、两项倾斜、离焦和两项像散，计算波前与残差。波长、口径、去倾斜参数在干涉页面填写。",
+    "input": "连续相位 rad",
+    "output": "OPD m、像差 m、PV/RMS m",
+    "parameters": [
+      "wavelength_m",
+      "aperture_fraction",
+      "remove_tilt"
+    ],
+    "implementation": "compute/fringe.py:reconstruct"
+  },
+  {
+    "id": "skimage-tv-chambolle",
+    "version": "0.25.2",
+    "label": "TV全变分去噪",
+    "stage": "preprocess",
+    "description": "抑制噪声并保留边缘；需验证条纹对比度和相位偏差。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "强度图",
+    "output": "去噪强度图",
+    "parameters": [
+      "weight",
+      "eps",
+      "max_num_iter"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/restoration/_denoise.py:denoise_tv_chambolle",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_denoise.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-bilateral",
+    "version": "0.25.2",
+    "label": "双边滤波",
+    "stage": "preprocess",
+    "description": "结合空间距离与强度差保边去噪；参数过强会影响条纹。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "强度图",
+    "output": "去噪强度图",
+    "parameters": [
+      "sigma_color",
+      "sigma_spatial"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/restoration/_denoise.py:denoise_bilateral",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_denoise.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-nl-means",
+    "version": "0.25.2",
+    "label": "非局部均值去噪",
+    "stage": "preprocess",
+    "description": "利用重复图像块降噪，适用于重复条纹；需评估耗时。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "强度图",
+    "output": "去噪强度图",
+    "parameters": [
+      "patch_size",
+      "patch_distance",
+      "h"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/restoration/non_local_means.py:denoise_nl_means",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/non_local_means.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-wavelet",
+    "version": "0.25.2",
+    "label": "小波阈值去噪",
+    "stage": "preprocess",
+    "description": "多尺度噪声抑制；阈值需保留有效载频，依赖PyWavelets。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "强度图",
+    "output": "去噪强度图",
+    "parameters": [
+      "wavelet",
+      "method",
+      "sigma"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/restoration/_denoise.py:denoise_wavelet",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_denoise.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-rolling-ball",
+    "version": "0.25.2",
+    "label": "滚动球背景估计",
+    "stage": "preprocess",
+    "description": "估计缓变照明背景；输出背景，适配器需显式执行背景扣除。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "强度图",
+    "output": "背景图",
+    "parameters": [
+      "radius"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/restoration/_rolling_ball.py:rolling_ball",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/_rolling_ball.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-quality-unwrap",
+    "version": "0.25.2",
+    "label": "可靠性排序相位解包",
+    "stage": "phase",
+    "description": "支持二维掩膜相位解包；需要先解调出包裹相位，不能直接输入条纹强度。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "包裹相位rad及掩膜",
+    "output": "连续相位rad",
+    "parameters": [
+      "wrap_around",
+      "rng"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/restoration/unwrap.py:unwrap_phase",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/restoration/unwrap.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-phase-correlation",
+    "version": "0.25.2",
+    "label": "亚像素相位相关配准",
+    "stage": "analysis",
+    "description": "估计参考图与待测图之间平移；只做配准，不等价于波前误差。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "参考图及待测图",
+    "output": "像素位移及配准误差",
+    "parameters": [
+      "upsample_factor",
+      "normalization"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/registration/_phase_cross_correlation.py:phase_cross_correlation",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/registration/_phase_cross_correlation.py",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "skimage-otsu",
+    "version": "0.25.2",
+    "label": "Otsu自动阈值分割",
+    "stage": "preprocess",
+    "description": "用于口径分割候选；明暗条纹可能使阈值掩膜破碎，需结合口径约束。 已保存上游源码；需完整scikit-image依赖及产品适配。",
+    "input": "强度图",
+    "output": "灰度阈值",
+    "parameters": [
+      "nbins"
+    ],
+    "implementation": "assets/algorithm_sources/scikit-image-0.25.2/skimage/filters/thresholding.py:threshold_otsu",
+    "status": "archived",
+    "source_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/filters/thresholding.py",
+    "license": "BSD-2-Clause"
+  }
+]

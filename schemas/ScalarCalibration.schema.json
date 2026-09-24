@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "instrument_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Instrument Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "input_unit": {
+      "enum": [
+        "m",
+        "mm",
+        "um",
+        "nm",
+        "rad",
+        "mrad",
+        "urad"
+      ],
+      "title": "Input Unit",
+      "type": "string"
+    },
+    "gain": {
+      "title": "Gain",
+      "type": "number"
+    },
+    "offset_si": {
+      "title": "Offset Si",
+      "type": "number"
+    },
+    "traceability": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Traceability",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "instrument_id",
+    "frame_id",
+    "input_unit",
+    "gain",
+    "offset_si",
+    "traceability"
+  ],
+  "title": "ScalarCalibration",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,103 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "default": "WORLD",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "origin": {
+      "default": "REFERENCE_EXAMPLE",
+      "enum": [
+        "MEASURED",
+        "SIMULATED",
+        "PREDICTED_PROCESS",
+        "REFERENCE_EXAMPLE"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "values": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Values",
+      "type": "array"
+    },
+    "units": {
+      "default": [
+        "m",
+        "rad"
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "m",
+          "type": "string"
+        },
+        {
+          "const": "rad",
+          "type": "string"
+        }
+      ],
+      "title": "Units",
+      "type": "array"
+    },
+    "standard_deviations": {
+      "default": [
+        1e-07,
+        1e-06
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Standard Deviations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "values"
+  ],
+  "title": "Measurement",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

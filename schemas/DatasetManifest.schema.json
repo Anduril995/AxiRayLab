@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "DatasetEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "entity_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "customer_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "part_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Part Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "topology_family": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Topology Family",
+          "type": "string"
+        },
+        "time_block": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Time Block",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION",
+            "TEST"
+          ],
+          "title": "Split",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "customer_id",
+        "part_id",
+        "batch_id",
+        "topology_family",
+        "time_block",
+        "split"
+      ],
+      "title": "DatasetEntity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "未来数据包的实体隔离合同；结构校验不代表数据可用于训练。",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "DESIGN_TASK",
+        "PROCESS_EPISODE"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "source_asset_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "type": "string"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Source Asset Ids",
+      "type": "array"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/DatasetEntity"
+      },
+      "maxItems": 2000,
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "kind",
+    "source_asset_ids",
+    "entities"
+  ],
+  "title": "DatasetManifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

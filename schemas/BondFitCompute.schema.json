@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "BondTrainingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "model_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "glue_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Glue Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "temperature_range_k": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "feature_names": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Feature Names",
+          "type": "array"
+        },
+        "feature_units": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Units",
+          "type": "array"
+        },
+        "features": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "changes_pose": {
+          "items": {
+            "maxItems": 6,
+            "minItems": 6,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Changes Pose",
+          "type": "array"
+        },
+        "entity_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Entity Ids",
+          "type": "array"
+        },
+        "test_features": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Test Features",
+          "type": "array"
+        },
+        "test_changes_pose": {
+          "items": {
+            "maxItems": 6,
+            "minItems": 6,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Test Changes Pose",
+          "type": "array"
+        },
+        "test_entity_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Test Entity Ids",
+          "type": "array"
+        },
+        "measurement_covariance": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Measurement Covariance",
+          "type": "array"
+        },
+        "acceptance_tolerance": {
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Acceptance Tolerance",
+          "type": "array"
+        },
+        "origin": {
+          "const": "REFERENCE_EXAMPLE",
+          "default": "REFERENCE_EXAMPLE",
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "frame_id",
+        "glue_id",
+        "batch_id",
+        "temperature_range_k",
+        "feature_names",
+        "feature_units",
+        "features",
+        "changes_pose",
+        "entity_ids",
+        "test_features",
+        "test_changes_pose",
+        "test_entity_ids",
+        "measurement_covariance",
+        "acceptance_tolerance"
+      ],
+      "title": "BondTrainingRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "operation": {
+      "const": "process.fit_bond",
+      "default": "process.fit_bond",
+      "title": "Operation",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/BondTrainingRequest"
+    }
+  },
+  "required": [
+    "request"
+  ],
+  "title": "BondFitCompute",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

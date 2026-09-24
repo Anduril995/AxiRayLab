@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "channel_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "metric": {
+      "enum": [
+        "centroid_x_m",
+        "centroid_y_m",
+        "received_power_w",
+        "transmission",
+        "mode_coupling",
+        "coupled_power_w",
+        "encircled_80_radius_rad",
+        "rms_radius_m"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "sense": {
+      "enum": [
+        "UPPER",
+        "LOWER"
+      ],
+      "title": "Sense",
+      "type": "string"
+    },
+    "limit": {
+      "title": "Limit",
+      "type": "number"
+    },
+    "scale": {
+      "exclusiveMinimum": 0,
+      "title": "Scale",
+      "type": "number"
+    },
+    "guard": {
+      "minimum": 0,
+      "title": "Guard",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "channel_id",
+    "metric",
+    "unit",
+    "sense",
+    "limit",
+    "scale",
+    "guard"
+  ],
+  "title": "MetricRule",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "AlgorithmPipeline": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "preprocess": {
+          "default": "identity",
+          "enum": [
+            "identity",
+            "gaussian"
+          ],
+          "title": "Preprocess",
+          "type": "string"
+        },
+        "phase": {
+          "default": "unwrap-xy",
+          "enum": [
+            "unwrap-xy",
+            "unwrap-yx"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "gaussian_sigma_px": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Gaussian Sigma Px",
+          "type": "number"
+        }
+      },
+      "title": "AlgorithmPipeline",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "pipeline": {
+      "$ref": "#/$defs/AlgorithmPipeline"
+    },
+    "wavelength_m": {
+      "default": 6.328e-07,
+      "exclusiveMinimum": 0,
+      "maximum": 0.001,
+      "title": "Wavelength M",
+      "type": "number"
+    },
+    "carrier_x": {
+      "default": 0.125,
+      "maximum": 0.45,
+      "minimum": -0.45,
+      "title": "Carrier X",
+      "type": "number"
+    },
+    "carrier_y": {
+      "default": 0.0625,
+      "maximum": 0.45,
+      "minimum": -0.45,
+      "title": "Carrier Y",
+      "type": "number"
+    },
+    "bandwidth": {
+      "default": 0.035,
+      "maximum": 0.15,
+      "minimum": 0.005,
+      "title": "Bandwidth",
+      "type": "number"
+    },
+    "aperture_fraction": {
+      "default": 0.65,
+      "maximum": 0.8,
+      "minimum": 0.2,
+      "title": "Aperture Fraction",
+      "type": "number"
+    },
+    "phase_sign": {
+      "default": 1,
+      "enum": [
+        -1,
+        1
+      ],
+      "title": "Phase Sign",
+      "type": "integer"
+    },
+    "remove_tilt": {
+      "default": true,
+      "title": "Remove Tilt",
+      "type": "boolean"
+    },
+    "reference": {
+      "default": "所填载频定义的平面参考波",
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Reference",
+      "type": "string"
+    },
+    "roi": {
+      "anyOf": [
+        {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Roi"
+    }
+  },
+  "title": "FringeSettings",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "base_snapshot": "SYS-REFERENCE-GAUSSIAN",
+  "variables": [
+    {
+      "schema_version": "1.0",
+      "id": "DET_X",
+      "object_id": "DET_FRAME",
+      "parameter_path": "local_tx",
+      "unit": "m",
+      "scale": 0.001,
+      "lower": -0.002,
+      "upper": 0.002,
+      "initial": 0.0,
+      "coupling_group": null
+    }
+  ],
+  "requirements": {
+    "schema_version": "1.0",
+    "id": "REFERENCE_DETECTOR_POSITION",
+    "origin": "REFERENCE_EXAMPLE",
+    "hard_constraints": [
+      {
+        "schema_version": "1.0",
+        "id": "CH1550_POWER",
+        "channel_id": "CH1550",
+        "metric": "received_power_w",
+        "unit": "W",
+        "sense": "LOWER",
+        "limit": 0.95,
+        "scale": 1.0,
+        "guard": 0.0
+      },
+      {
+        "schema_version": "1.0",
+        "id": "CH1550_X_MAX",
+        "channel_id": "CH1550",
+        "metric": "centroid_x_m",
+        "unit": "m",
+        "sense": "UPPER",
+        "limit": 0.00055,
+        "scale": 0.001,
+        "guard": 0.0
+      },
+      {
+        "schema_version": "1.0",
+        "id": "CH1550_X_MIN",
+        "channel_id": "CH1550",
+        "metric": "centroid_x_m",
+        "unit": "m",
+        "sense": "LOWER",
+        "limit": 0.00045,
+        "scale": 0.001,
+        "guard": 0.0
+      }
+    ],
+    "frame_separations": [],
+    "scope": "FINITE_SCENARIO_OPTICAL_FEASIBILITY"
+  },
+  "soft_objectives": [
+    {
+      "schema_version": "1.0",
+      "channel_id": "CH1550",
+      "metric": "centroid_x_m",
+      "unit": "m",
+      "target": 0.0005,
+      "scale": 0.001,
+      "weight": 1.0
+    }
+  ],
+  "channel_ids": [
+    "CH1550"
+  ],
+  "sampling_policy": {
+    "schema_version": "1.0",
+    "search_samples": 16,
+    "validation_samples": 32
+  },
+  "analyses": [],
+  "scenario_set": [
+    {
+      "schema_version": "1.0",
+      "id": "SHIFT_MINUS",
+      "offsets": {
+        "DET_X": -0.00001
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "SHIFT_PLUS",
+      "offsets": {
+        "DET_X": 0.00001
+      }
+    }
+  ],
+  "validation_scenarios": [
+    {
+      "schema_version": "1.0",
+      "id": "CHECK_MINUS",
+      "offsets": {
+        "DET_X": -0.00002
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "CHECK_PLUS",
+      "offsets": {
+        "DET_X": 0.00002
+      }
+    }
+  ],
+  "max_evaluations": 400,
+  "time_limit_s": 45.0,
+  "seed": 42,
+  "validation_seed": 43,
+  "approved_starts": [],
+  "aggregation": "MEAN",
+  "cvar_alpha": 0.9
+}

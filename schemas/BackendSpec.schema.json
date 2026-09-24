@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "implementation": {
+      "enum": [
+        "ALGORITHM",
+        "MODEL"
+      ],
+      "title": "Implementation",
+      "type": "string"
+    },
+    "deployment": {
+      "enum": [
+        "LOCAL",
+        "ONLINE"
+      ],
+      "title": "Deployment",
+      "type": "string"
+    },
+    "capabilities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "input_contract": {
+      "title": "Input Contract",
+      "type": "string"
+    },
+    "output_contract": {
+      "title": "Output Contract",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "label",
+    "implementation",
+    "deployment",
+    "capabilities",
+    "input_contract",
+    "output_contract"
+  ],
+  "title": "BackendSpec",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

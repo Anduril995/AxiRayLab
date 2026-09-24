@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "wavelength_m": 6.328e-7,
+  "carrier_x": 0.125,
+  "carrier_y": 0.0625,
+  "bandwidth": 0.035,
+  "aperture_fraction": 0.65,
+  "phase_sign": 1,
+  "remove_tilt": true,
+  "reference": "所填载频定义的平面参考波",
+  "roi": null
+}

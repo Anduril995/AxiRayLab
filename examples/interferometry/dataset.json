@@ -1,0 +1,27 @@
+{
+  "source": "SYNTHETIC",
+  "seed": 20260922,
+  "shape": [
+    512,
+    512
+  ],
+  "wavelength_m": 6.328e-07,
+  "carrier_cycle_per_pixel": [
+    0.125,
+    0.0625
+  ],
+  "components_nm": {
+    "defocus_polynomial": 95,
+    "astigmatism": 50,
+    "coma": 25,
+    "trefoil": 18,
+    "spherical": 12
+  },
+  "noise_sigma_counts": 95,
+  "intensity_gradient": true,
+  "true_pv_nm": 284.13824413147495,
+  "true_rms_nm": 59.768273460179046,
+  "reconstruction_pv_nm": 275.634654570481,
+  "reconstruction_rms_nm": 58.46239518111673,
+  "pixel_rms_error_nm": 1.367117155937058
+}

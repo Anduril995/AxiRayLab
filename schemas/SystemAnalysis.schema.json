@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "channel_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "samples": {
+      "default": 32,
+      "maximum": 128,
+      "minimum": 16,
+      "title": "Samples",
+      "type": "integer"
+    },
+    "padding": {
+      "default": 2,
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Padding",
+      "type": "integer"
+    },
+    "output_half_width_m": {
+      "default": 0.004,
+      "exclusiveMinimum": 0,
+      "title": "Output Half Width M",
+      "type": "number"
+    },
+    "fresnel_distance_m": {
+      "default": 0.0,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Fresnel Distance M",
+      "type": "number"
+    },
+    "mode_radius_m": {
+      "default": 0.001,
+      "exclusiveMinimum": 0,
+      "title": "Mode Radius M",
+      "type": "number"
+    },
+    "mode_offset_m": {
+      "default": [
+        0.0,
+        0.0
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Mode Offset M",
+      "type": "array"
+    },
+    "mode_tilt_rad": {
+      "default": [
+        0.0,
+        0.0
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Mode Tilt Rad",
+      "type": "array"
+    }
+  },
+  "required": [
+    "channel_id"
+  ],
+  "title": "SystemAnalysis",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

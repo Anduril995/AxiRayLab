@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "pattern": "^CHAT-[0-9a-f]{32}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Id"
+    },
+    "expected_turn": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Expected Turn",
+      "type": "integer"
+    },
+    "provider": {
+      "default": "QWEN_LOCAL",
+      "enum": [
+        "QWEN_LOCAL",
+        "ONLINE_API"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "ChatSend",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

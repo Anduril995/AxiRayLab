@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    },
+    "limit": {
+      "title": "Limit",
+      "type": "number"
+    },
+    "guard": {
+      "title": "Guard",
+      "type": "number"
+    },
+    "signed_margin": {
+      "title": "Signed Margin",
+      "type": "number"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "assessment": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ],
+      "title": "Assessment",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "value",
+    "limit",
+    "guard",
+    "signed_margin",
+    "unit",
+    "assessment"
+  ],
+  "title": "DesignConstraintResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

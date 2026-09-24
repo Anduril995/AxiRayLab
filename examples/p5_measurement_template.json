@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "REFERENCE_XY",
+  "snapshot_id": "P5_REFERENCE_TEMPLATE",
+  "origin": "REFERENCE_EXAMPLE",
+  "acquired_at": "2026-09-22T00:00:00+00:00",
+  "condition_id": "SYNTHETIC_CONSTANT",
+  "physical_datum_id": "REFERENCE_DETECTOR_DATUM",
+  "temperature_k": 293.15,
+  "assembly_state": "DRY_ASSEMBLED",
+  "calibrations": [
+    {
+      "schema_version": "1.0",
+      "id": "CAL_REF",
+      "instrument_id": "SYNTHETIC_CAMERA",
+      "frame_id": "DET_FRAME",
+      "input_unit": "um",
+      "gain": 1.0,
+      "offset_si": 0.0,
+      "traceability": "解析合成参考，不代表仪器标定"
+    }
+  ],
+  "observations": [
+    {
+      "schema_version": "1.0",
+      "id": "X",
+      "channel_id": "CH1550",
+      "frame_id": "DET_FRAME",
+      "metric": "centroid_x_m",
+      "calibration_id": "CAL_REF",
+      "raw_value": -100.0,
+      "valid": true
+    },
+    {
+      "schema_version": "1.0",
+      "id": "Y",
+      "channel_id": "CH1550",
+      "frame_id": "DET_FRAME",
+      "metric": "centroid_y_m",
+      "calibration_id": "CAL_REF",
+      "raw_value": 50.0,
+      "valid": true
+    }
+  ],
+  "raw_covariance": [
+    [
+      0.01,
+      0.004
+    ],
+    [
+      0.004,
+      0.04
+    ]
+  ],
+  "calibration_covariance_si": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ]
+}

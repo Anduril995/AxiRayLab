@@ -1,0 +1,26 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "name": {
+      "default": "AxiRayLab reference",
+      "title": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "ProjectPath",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

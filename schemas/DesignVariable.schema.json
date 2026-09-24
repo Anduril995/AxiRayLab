@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "object_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Object Id",
+      "type": "string"
+    },
+    "parameter_path": {
+      "enum": [
+        "local_tx",
+        "local_ty",
+        "local_tz",
+        "local_rx",
+        "local_ry",
+        "local_rz",
+        "curvature_per_m",
+        "conic",
+        "aperture_radius_m"
+      ],
+      "title": "Parameter Path",
+      "type": "string"
+    },
+    "unit": {
+      "enum": [
+        "m",
+        "rad",
+        "1/m",
+        "1"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "scale": {
+      "exclusiveMinimum": 0,
+      "title": "Scale",
+      "type": "number"
+    },
+    "lower": {
+      "title": "Lower",
+      "type": "number"
+    },
+    "upper": {
+      "title": "Upper",
+      "type": "number"
+    },
+    "initial": {
+      "title": "Initial",
+      "type": "number"
+    },
+    "coupling_group": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Coupling Group"
+    }
+  },
+  "required": [
+    "id",
+    "object_id",
+    "parameter_path",
+    "unit",
+    "scale",
+    "lower",
+    "upper",
+    "initial"
+  ],
+  "title": "DesignVariable",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

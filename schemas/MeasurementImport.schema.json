@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "expected_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Expected Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "expected_sha256"
+  ],
+  "title": "MeasurementImport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

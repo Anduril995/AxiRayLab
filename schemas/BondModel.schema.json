@@ -1,0 +1,226 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "glue_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Glue Id",
+      "type": "string"
+    },
+    "batch_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "temperature_range_k": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      ],
+      "title": "Temperature Range K",
+      "type": "array"
+    },
+    "feature_names": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "type": "string"
+      },
+      "title": "Feature Names",
+      "type": "array"
+    },
+    "feature_units": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Feature Units",
+      "type": "array"
+    },
+    "feature_center": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Feature Center",
+      "type": "array"
+    },
+    "feature_scale": {
+      "items": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "title": "Feature Scale",
+      "type": "array"
+    },
+    "feature_lower": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Feature Lower",
+      "type": "array"
+    },
+    "feature_upper": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Feature Upper",
+      "type": "array"
+    },
+    "coefficients": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Coefficients",
+      "type": "array"
+    },
+    "gram_inverse": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Gram Inverse",
+      "type": "array"
+    },
+    "residual_covariance": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Residual Covariance",
+      "type": "array"
+    },
+    "process_covariance": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Process Covariance"
+    },
+    "measurement_covariance": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Measurement Covariance",
+      "type": "array"
+    },
+    "accepted": {
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "heldout_errors": {
+      "items": {
+        "maxItems": 6,
+        "minItems": 6,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Heldout Errors",
+      "type": "array"
+    },
+    "origin": {
+      "const": "REFERENCE_EXAMPLE",
+      "default": "REFERENCE_EXAMPLE",
+      "title": "Origin",
+      "type": "string"
+    },
+    "work_order_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Work Order Allowed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "frame_id",
+    "glue_id",
+    "batch_id",
+    "temperature_range_k",
+    "feature_names",
+    "feature_units",
+    "feature_center",
+    "feature_scale",
+    "feature_lower",
+    "feature_upper",
+    "coefficients",
+    "gram_inverse",
+    "residual_covariance",
+    "process_covariance",
+    "measurement_covariance",
+    "accepted",
+    "heldout_errors"
+  ],
+  "title": "BondModel",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

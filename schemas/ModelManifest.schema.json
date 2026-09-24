@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "Binary": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "backend": {
+          "enum": [
+            "CUDA",
+            "VULKAN",
+            "CPU"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "qualified": {
+          "default": false,
+          "title": "Qualified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "backend"
+      ],
+      "title": "Binary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "model_id": {
+      "const": "Qwen/Qwen3.5-9B",
+      "default": "Qwen/Qwen3.5-9B",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "quantization": {
+      "const": "Q4_K_M",
+      "default": "Q4_K_M",
+      "title": "Quantization",
+      "type": "string"
+    },
+    "model_path": {
+      "title": "Model Path",
+      "type": "string"
+    },
+    "model_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Sha256",
+      "type": "string"
+    },
+    "template_path": {
+      "title": "Template Path",
+      "type": "string"
+    },
+    "template_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Template Sha256",
+      "type": "string"
+    },
+    "binaries": {
+      "items": {
+        "$ref": "#/$defs/Binary"
+      },
+      "title": "Binaries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "model_path",
+    "model_sha256",
+    "template_path",
+    "template_sha256",
+    "binaries"
+  ],
+  "title": "ModelManifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

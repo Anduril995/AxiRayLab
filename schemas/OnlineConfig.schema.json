@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "revision": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "mode": {
+      "default": "QWEN_LOCAL",
+      "enum": [
+        "QWEN_LOCAL",
+        "ONLINE_API"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "protocol": {
+      "default": "ANTHROPIC",
+      "enum": [
+        "ANTHROPIC",
+        "OPENAI"
+      ],
+      "title": "Protocol",
+      "type": "string"
+    },
+    "base_url": {
+      "default": "https://ai.zj-computility.com/maas",
+      "maxLength": 2048,
+      "title": "Base Url",
+      "type": "string"
+    },
+    "model": {
+      "default": "glm-5.3",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "max_tokens": {
+      "default": 2048,
+      "maximum": 8192,
+      "minimum": 64,
+      "title": "Max Tokens",
+      "type": "integer"
+    },
+    "timeout_s": {
+      "default": 60,
+      "maximum": 120,
+      "minimum": 5,
+      "title": "Timeout S",
+      "type": "integer"
+    }
+  },
+  "title": "OnlineConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

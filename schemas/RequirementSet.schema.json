@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "FrameSeparation": {
+      "additionalProperties": false,
+      "description": "两坐标原点距离约束，不代表实体厚度或碰撞检测。",
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "first_frame": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "First Frame",
+          "type": "string"
+        },
+        "second_frame": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Second Frame",
+          "type": "string"
+        },
+        "minimum_m": {
+          "exclusiveMinimum": 0,
+          "title": "Minimum M",
+          "type": "number"
+        },
+        "scale_m": {
+          "exclusiveMinimum": 0,
+          "title": "Scale M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "first_frame",
+        "second_frame",
+        "minimum_m",
+        "scale_m"
+      ],
+      "title": "FrameSeparation",
+      "type": "object"
+    },
+    "MetricRule": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "channel_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "centroid_x_m",
+            "centroid_y_m",
+            "received_power_w",
+            "transmission",
+            "mode_coupling",
+            "coupled_power_w",
+            "encircled_80_radius_rad",
+            "rms_radius_m"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "sense": {
+          "enum": [
+            "UPPER",
+            "LOWER"
+          ],
+          "title": "Sense",
+          "type": "string"
+        },
+        "limit": {
+          "title": "Limit",
+          "type": "number"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "guard": {
+          "minimum": 0,
+          "title": "Guard",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "channel_id",
+        "metric",
+        "unit",
+        "sense",
+        "limit",
+        "scale",
+        "guard"
+      ],
+      "title": "MetricRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "origin": {
+      "const": "REFERENCE_EXAMPLE",
+      "default": "REFERENCE_EXAMPLE",
+      "title": "Origin",
+      "type": "string"
+    },
+    "hard_constraints": {
+      "items": {
+        "$ref": "#/$defs/MetricRule"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "frame_separations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FrameSeparation"
+      },
+      "maxItems": 16,
+      "title": "Frame Separations",
+      "type": "array"
+    },
+    "scope": {
+      "const": "FINITE_SCENARIO_OPTICAL_FEASIBILITY",
+      "default": "FINITE_SCENARIO_OPTICAL_FEASIBILITY",
+      "title": "Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "hard_constraints"
+  ],
+  "title": "RequirementSet",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

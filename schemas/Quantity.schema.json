@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "quantity_type": {
+      "enum": [
+        "LENGTH",
+        "ANGLE",
+        "TIME",
+        "TEMPERATURE",
+        "PRESSURE"
+      ],
+      "title": "Quantity Type",
+      "type": "string"
+    },
+    "unit": {
+      "enum": [
+        "m",
+        "rad",
+        "s",
+        "K",
+        "Pa"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    }
+  },
+  "required": [
+    "quantity_type",
+    "unit",
+    "value"
+  ],
+  "title": "Quantity",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

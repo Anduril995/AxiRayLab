@@ -1,0 +1,76 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "surface_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Surface Ids",
+      "type": "array"
+    },
+    "mount_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Mount Id",
+      "type": "string"
+    },
+    "state": {
+      "default": "UNKNOWN",
+      "enum": [
+        "UNCOATED_LOOSE",
+        "COATED_LOOSE",
+        "DRY_ASSEMBLED",
+        "WET_BOND",
+        "GELLED",
+        "FULLY_CURED",
+        "RELEASED",
+        "UNKNOWN"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "coating": {
+      "default": "UNQUALIFIED",
+      "title": "Coating",
+      "type": "string"
+    },
+    "allowed_action_families": {
+      "default": [],
+      "items": {
+        "enum": [
+          "REFERENCE_POSE",
+          "REFERENCE_PRESCRIPTION"
+        ],
+        "type": "string"
+      },
+      "title": "Allowed Action Families",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "surface_ids",
+    "mount_id"
+  ],
+  "title": "Element",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

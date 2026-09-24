@@ -1,0 +1,272 @@
+{
+  "$defs": {
+    "ScalarCalibration": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "instrument_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Instrument Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "input_unit": {
+          "enum": [
+            "m",
+            "mm",
+            "um",
+            "nm",
+            "rad",
+            "mrad",
+            "urad"
+          ],
+          "title": "Input Unit",
+          "type": "string"
+        },
+        "gain": {
+          "title": "Gain",
+          "type": "number"
+        },
+        "offset_si": {
+          "title": "Offset Si",
+          "type": "number"
+        },
+        "traceability": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Traceability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "instrument_id",
+        "frame_id",
+        "input_unit",
+        "gain",
+        "offset_si",
+        "traceability"
+      ],
+      "title": "ScalarCalibration",
+      "type": "object"
+    },
+    "ScalarObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "channel_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "centroid_x_m",
+            "centroid_y_m",
+            "angle_x_rad",
+            "angle_y_rad"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "calibration_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Calibration Id",
+          "type": "string"
+        },
+        "raw_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Value"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "channel_id",
+        "frame_id",
+        "metric",
+        "calibration_id",
+        "raw_value",
+        "valid"
+      ],
+      "title": "ScalarObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "MEASURED",
+        "REFERENCE_EXAMPLE"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "acquired_at": {
+      "title": "Acquired At",
+      "type": "string"
+    },
+    "condition_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Condition Id",
+      "type": "string"
+    },
+    "physical_datum_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Physical Datum Id",
+      "type": "string"
+    },
+    "temperature_k": {
+      "exclusiveMinimum": 0,
+      "title": "Temperature K",
+      "type": "number"
+    },
+    "assembly_state": {
+      "enum": [
+        "UNCOATED_LOOSE",
+        "COATED_LOOSE",
+        "DRY_ASSEMBLED",
+        "WET_BOND",
+        "GELLED",
+        "FULLY_CURED",
+        "RELEASED",
+        "UNKNOWN"
+      ],
+      "title": "Assembly State",
+      "type": "string"
+    },
+    "calibrations": {
+      "items": {
+        "$ref": "#/$defs/ScalarCalibration"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Calibrations",
+      "type": "array"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/ScalarObservation"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Observations",
+      "type": "array"
+    },
+    "raw_covariance": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Raw Covariance",
+      "type": "array"
+    },
+    "calibration_covariance_si": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Calibration Covariance Si",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "snapshot_id",
+    "origin",
+    "acquired_at",
+    "condition_id",
+    "physical_datum_id",
+    "temperature_k",
+    "assembly_state",
+    "calibrations",
+    "observations",
+    "raw_covariance",
+    "calibration_covariance_si"
+  ],
+  "title": "MeasurementBundle",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
